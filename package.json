@@ -1,18 +1,24 @@
 {
-  "name": "feedbin-to-discord",
-  "module": "src/index.ts",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "start": "bun run src/index.ts"
-  },
-  "dependencies": {
-    "discord.js": "^14.25.1"
-  },
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  }
+    "name": "feedbin-to-discord",
+    "module": "src/index.ts",
+    "type": "module",
+    "private": true,
+    "packageManager": "bun@1.5.0",
+    "scripts": {
+        "start": "bun run src/index.ts",
+        "check": "bun check --no-script",
+        "lint": "bun lint --no-script",
+        "fmt": "bun fmt --no-script",
+        "format": "bun fmt --no-script",
+        "test": "bun test --no-script"
+    },
+    "dependencies": {
+        "discord.js": "^14.25.1"
+    },
+    "devDependencies": {
+        "@types/bun": "latest"
+    },
+    "peerDependencies": {
+        "typescript": "^5"
+    }
 }

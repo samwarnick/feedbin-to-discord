@@ -19,7 +19,7 @@ export async function getFeed(feedId: number): Promise<Feed | null> {
             `https://api.feedbin.com/v2/feeds/${feedId}.json`,
             {
                 headers: { Authorization: authHeader },
-            }
+            },
         );
 
         if (res.ok) {
@@ -71,7 +71,7 @@ export async function fetchUnreadEntries(): Promise<FeedItem[]> {
 
         const res = await fetch(
             "https://api.feedbin.com/v2/entries.json?read=false&include_original=true&mode=extended&per_page=50",
-            { headers }
+            { headers },
         );
 
         const newEtag = res.headers.get("ETag");
@@ -109,15 +109,13 @@ export async function markAsRead(entryIds: number[]): Promise<void> {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ unread_entries: entryIds }),
-            }
+            },
         );
 
         if (res.ok) {
             console.log(`Marked entries ${entryIds.join(", ")} as read`);
         } else {
-            console.error(
-                `Failed to mark entries as read: ${res.status}`
-            );
+            console.error(`Failed to mark entries as read: ${res.status}`);
         }
     } catch (e) {
         console.error("Error marking as read:", e);
@@ -141,7 +139,7 @@ export async function subscribeToFeed(url: string): Promise<SubscribeResult> {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ feed_url: url }),
-            }
+            },
         );
 
         if (res.status === 201) {
@@ -157,15 +155,22 @@ export async function subscribeToFeed(url: string): Promise<SubscribeResult> {
                     headers: { Authorization: authHeader },
                 });
                 if (existingRes.ok) {
-                    const subscription = (await existingRes.json()) as Subscription;
+                    const subscription =
+                        (await existingRes.json()) as Subscription;
                     return { success: true, subscription };
                 }
             }
-            return { success: false, error: "Feed exists but could not fetch details" };
+            return {
+                success: false,
+                error: "Feed exists but could not fetch details",
+            };
         }
 
         if (res.status === 404) {
-            return { success: false, error: "Feed URL not found or not a valid RSS feed" };
+            return {
+                success: false,
+                error: "Feed URL not found or not a valid RSS feed",
+            };
         }
 
         if (res.status === 422) {
@@ -185,7 +190,7 @@ export async function getSubscriptions(): Promise<Subscription[]> {
             "https://api.feedbin.com/v2/subscriptions.json",
             {
                 headers: { Authorization: authHeader },
-            }
+            },
         );
 
         if (res.ok) {
@@ -198,7 +203,7 @@ export async function getSubscriptions(): Promise<Subscription[]> {
 }
 
 export async function findSubscriptionByUrl(
-    url: string
+    url: string,
 ): Promise<Subscription | null> {
     const subscriptions = await getSubscriptions();
     return subscriptions.find((s) => s.feed_url === url) ?? null;

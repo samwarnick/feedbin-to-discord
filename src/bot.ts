@@ -64,9 +64,9 @@ async function registerCommands(): Promise<void> {
         await rest.put(
             Routes.applicationGuildCommands(
                 config.discord.clientId,
-                config.discord.guildId
+                config.discord.guildId,
             ),
-            { body: [feedCommand.toJSON()] }
+            { body: [feedCommand.toJSON()] },
         );
         console.log("Slash commands registered");
     } catch (error) {
@@ -94,7 +94,7 @@ async function syncFeedMappings(): Promise<void> {
 
     // Get all channels in the RSS category
     const channels = guild.channels.cache.filter(
-        (c) => c.parentId === category.id && c.type === ChannelType.GuildText
+        (c) => c.parentId === category.id && c.type === ChannelType.GuildText,
     );
 
     let mappedCount = 0;
@@ -122,7 +122,7 @@ async function syncFeedMappings(): Promise<void> {
 
 function startPolling(): void {
     console.log(
-        `Starting polling every ${config.checkInterval / 1000} seconds`
+        `Starting polling every ${config.checkInterval / 1000} seconds`,
     );
 
     // Initial check
@@ -179,9 +179,14 @@ async function checkForNewItems(): Promise<void> {
 
                     setFeedChannel(feedId, newChannel.id);
                     channelId = newChannel.id;
-                    console.log(`Created channel ${channelName} for feed ${feedId}`);
+                    console.log(
+                        `Created channel ${channelName} for feed ${feedId}`,
+                    );
                 } catch (error) {
-                    console.error(`Error creating channel for feed ${feedId}:`, error);
+                    console.error(
+                        `Error creating channel for feed ${feedId}:`,
+                        error,
+                    );
                     continue;
                 }
             }
@@ -190,7 +195,7 @@ async function checkForNewItems(): Promise<void> {
                 const channel = await client.channels.fetch(channelId);
                 if (!channel || !channel.isTextBased()) {
                     console.error(
-                        `Channel ${channelId} not found or not text-based`
+                        `Channel ${channelId} not found or not text-based`,
                     );
                     continue;
                 }
@@ -200,7 +205,7 @@ async function checkForNewItems(): Promise<void> {
                     await (channel as TextChannel).send({ embeds: [embed] });
                     postedEntryIds.push(entry.id);
                     console.log(
-                        `Posted "${entry.title}" to channel ${channelId}`
+                        `Posted "${entry.title}" to channel ${channelId}`,
                     );
                 }
             } catch (error) {
@@ -220,13 +225,13 @@ async function checkForNewItems(): Promise<void> {
 async function getRssCategory(guild: Guild): Promise<CategoryChannel | null> {
     await guild.channels.fetch();
     const category = guild.channels.cache.find(
-        (c) => c.type === ChannelType.GuildCategory && c.name === "RSS"
+        (c) => c.type === ChannelType.GuildCategory && c.name === "RSS",
     );
     return (category as CategoryChannel) ?? null;
 }
 
 export async function getOrCreateRssCategory(
-    guild: Guild
+    guild: Guild,
 ): Promise<CategoryChannel> {
     const existing = await getRssCategory(guild);
     if (existing) {

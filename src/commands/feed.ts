@@ -26,8 +26,8 @@ export const feedCommand = new SlashCommandBuilder()
                 option
                     .setName("url")
                     .setDescription("The RSS feed URL")
-                    .setRequired(true)
-            )
+                    .setRequired(true),
+            ),
     )
     .addSubcommand((subcommand) =>
         subcommand
@@ -37,17 +37,15 @@ export const feedCommand = new SlashCommandBuilder()
                 option
                     .setName("channel")
                     .setDescription("The feed channel to remove")
-                    .setRequired(true)
-            )
+                    .setRequired(true),
+            ),
     )
     .addSubcommand((subcommand) =>
-        subcommand
-            .setName("list")
-            .setDescription("List all subscribed feeds")
+        subcommand.setName("list").setDescription("List all subscribed feeds"),
     );
 
 export async function handleFeedCommand(
-    interaction: ChatInputCommandInteraction
+    interaction: ChatInputCommandInteraction,
 ): Promise<void> {
     const subcommand = interaction.options.getSubcommand();
 
@@ -65,7 +63,7 @@ export async function handleFeedCommand(
 }
 
 async function handleAddFeed(
-    interaction: ChatInputCommandInteraction
+    interaction: ChatInputCommandInteraction,
 ): Promise<void> {
     await interaction.deferReply();
 
@@ -86,7 +84,7 @@ async function handleAddFeed(
             const result = await subscribeToFeed(url);
             if (!result.success || !result.subscription) {
                 await interaction.editReply(
-                    `Failed to subscribe to feed: ${result.error}`
+                    `Failed to subscribe to feed: ${result.error}`,
                 );
                 return;
             }
@@ -97,7 +95,7 @@ async function handleAddFeed(
         const existingChannelId = getChannelForFeed(subscription.feed_id);
         if (existingChannelId) {
             await interaction.editReply(
-                `Already subscribed to this feed in <#${existingChannelId}>`
+                `Already subscribed to this feed in <#${existingChannelId}>`,
             );
             return;
         }
@@ -120,18 +118,18 @@ async function handleAddFeed(
         setFeedChannel(subscription.feed_id, channel.id);
 
         await interaction.editReply(
-            `Subscribed to **${subscription.title}**! New items will be posted in ${channel}`
+            `Subscribed to **${subscription.title}**! New items will be posted in ${channel}`,
         );
     } catch (error) {
         console.error("Error adding feed:", error);
         await interaction.editReply(
-            "An error occurred while adding the feed. Please try again."
+            "An error occurred while adding the feed. Please try again.",
         );
     }
 }
 
 async function handleRemoveFeed(
-    interaction: ChatInputCommandInteraction
+    interaction: ChatInputCommandInteraction,
 ): Promise<void> {
     await interaction.deferReply();
 
@@ -147,7 +145,7 @@ async function handleRemoveFeed(
         const feedId = getFeedForChannel(channel.id);
         if (feedId === undefined) {
             await interaction.editReply(
-                "This channel is not associated with any RSS feed."
+                "This channel is not associated with any RSS feed.",
             );
             return;
         }
@@ -169,18 +167,18 @@ async function handleRemoveFeed(
         }
 
         await interaction.editReply(
-            `Unsubscribed from **${channelName}** and deleted the channel.`
+            `Unsubscribed from **${channelName}** and deleted the channel.`,
         );
     } catch (error) {
         console.error("Error removing feed:", error);
         await interaction.editReply(
-            "An error occurred while removing the feed. Please try again."
+            "An error occurred while removing the feed. Please try again.",
         );
     }
 }
 
 async function handleListFeeds(
-    interaction: ChatInputCommandInteraction
+    interaction: ChatInputCommandInteraction,
 ): Promise<void> {
     const guild = interaction.guild;
 
@@ -192,23 +190,23 @@ async function handleListFeeds(
     // Find RSS category and list channels
     await guild.channels.fetch();
     const category = guild.channels.cache.find(
-        (c) => c.type === ChannelType.GuildCategory && c.name === "RSS"
+        (c) => c.type === ChannelType.GuildCategory && c.name === "RSS",
     );
 
     if (!category) {
         await interaction.reply(
-            "No feeds subscribed. Use `/feed add` to add one."
+            "No feeds subscribed. Use `/feed add` to add one.",
         );
         return;
     }
 
     const feedChannels = guild.channels.cache.filter(
-        (c) => c.parentId === category.id && c.type === ChannelType.GuildText
+        (c) => c.parentId === category.id && c.type === ChannelType.GuildText,
     );
 
     if (feedChannels.size === 0) {
         await interaction.reply(
-            "No feeds subscribed. Use `/feed add` to add one."
+            "No feeds subscribed. Use `/feed add` to add one.",
         );
         return;
     }

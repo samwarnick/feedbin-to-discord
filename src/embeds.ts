@@ -32,7 +32,8 @@ export async function createEmbed(item: FeedItem): Promise<EmbedBuilder> {
     }
 
     if (item.images) {
-        const imageUrl = item.images.size_1?.cdn_url || item.images.original_url;
+        const imageUrl =
+            item.images.size_1?.cdn_url || item.images.original_url;
         if (imageUrl) {
             embed.setImage(imageUrl);
         }
